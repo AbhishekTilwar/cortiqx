@@ -55,8 +55,8 @@ export function portfolioWebsitePreviewUrls(project, { width = 1280, height } = 
   const w = Math.min(1600, Math.max(640, Number(width) || 1280))
   const h = Math.min(1200, Math.max(400, Number(height) || Math.round((w * 10) / 16)))
   return [
-    // Above-the-fold landscape; wait past splash/animated loaders; short cache so crops refresh
-    `https://image.thum.io/get/width/${w}/crop/${h}/wait/3/maxAge/12/noanimate/${href}`,
+    // Above-the-fold landscape; wait 8s past splash screens & intro loaders; short cache so crops refresh
+    `https://image.thum.io/get/width/${w}/crop/${h}/wait/8/maxAge/12/noanimate/${href}`,
     // Exact WxH fallback if thum.io fails or returns a bad capture
     `https://s0.wp.com/mshots/v1/${encodeURIComponent(href)}?w=${w}&h=${h}`,
   ]

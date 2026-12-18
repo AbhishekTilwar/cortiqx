@@ -1,13 +1,8 @@
-.fyw-portfolio {
-  background: var(--fyw-bg);
-  border-top: 1px solid var(--fyw-border);
-  padding-top: clamp(48px, 7.5vw, 80px);
-  padding-bottom: clamp(48px, 7.5vw, 80px);
-}
+/* Portfolio — Freefall "Who it's for" editorial structured card grid */
 
-.fyw-portfolio__lede {
-  max-width: 40rem;
-  margin-bottom: clamp(32px, 5vw, 48px);
+.fyw-portfolio {
+  background: var(--cx-bg);
+  border-top: 1px solid var(--cx-border);
 }
 
 .fyw-portfolio__grid {
@@ -16,20 +11,20 @@
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
+  gap: 20px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .fyw-portfolio__grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 
 @media (min-width: 1100px) {
   .fyw-portfolio__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 }
 
@@ -41,81 +36,82 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--fyw-card);
-  border: 1px solid var(--fyw-border);
-  border-radius: 1.25rem;
-  box-shadow: var(--fyw-shadow-sm);
+  background: var(--cx-white);
+  border: 1px solid var(--cx-border);
+  border-radius: var(--cx-radius-lg);
   overflow: hidden;
   transition:
-    box-shadow 0.3s var(--fyw-ease-out),
-    border-color 0.3s var(--fyw-ease-out),
-    transform 0.3s var(--fyw-ease-out);
+    transform 0.25s var(--cx-ease-out),
+    border-color 0.25s var(--cx-ease-out),
+    box-shadow 0.25s var(--cx-ease-out);
 }
 
 .fyw-portfolio__card-inner:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--fyw-shadow);
-  border-color: rgba(8, 145, 178, 0.22);
+  transform: translateY(-4px);
+  border-color: var(--cx-accent);
+  box-shadow: var(--cx-shadow-md);
 }
 
 .fyw-portfolio__preview {
   aspect-ratio: 16 / 10;
-  background: var(--fyw-surface);
+  background: var(--cx-bg-secondary);
   overflow: hidden;
+  border-bottom: 1px solid var(--cx-border);
 }
 
 .fyw-portfolio__body {
-  padding: 1.25rem 1.35rem 1.5rem;
+  padding: 24px 24px 20px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 0.65rem;
+  gap: 12px;
 }
 
 .fyw-portfolio__meta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.75rem;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .fyw-portfolio__domain {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.65rem;
-  border: 2px solid;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--cx-radius-pill);
+  background: var(--cx-bg-secondary);
+  color: var(--cx-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .fyw-portfolio__status-badge {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--fyw-muted);
-  background: var(--fyw-elevated);
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
+  color: var(--cx-accent);
+  background: var(--cx-accent-soft);
+  padding: 4px 10px;
+  border-radius: var(--cx-radius-pill);
 }
 
 .fyw-portfolio__card-title {
   margin: 0;
-  font-size: 1.1rem;
+  font-family: var(--cx-font-display);
+  font-size: var(--cx-text-h3);
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--fyw-text);
-  letter-spacing: -0.02em;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--cx-text);
 }
 
 .fyw-portfolio__card-desc {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--fyw-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--cx-muted);
   flex: 1;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -130,37 +126,53 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 6px;
 }
 
 .fyw-portfolio__tech li {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  padding: 0.2rem 0.5rem;
+  padding: 3px 9px;
   border-radius: 6px;
-  background: var(--fyw-accent-soft);
-  color: var(--fyw-text);
+  background: var(--cx-bg);
+  border: 1px solid var(--cx-border);
+  color: var(--cx-muted);
 }
 
-.fyw-portfolio__card-actions {
+.fyw-portfolio__card-footer {
   margin-top: auto;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--fyw-border);
+  padding-top: 14px;
+  border-top: 1px solid var(--cx-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.fyw-portfolio__visit-btn {
-  align-self: flex-start;
+.fyw-portfolio__takeaway {
+  font-family: var(--cx-font-display);
   font-size: 0.875rem;
-  padding: 0.5rem 1rem;
+  font-weight: 700;
+  color: var(--cx-text);
+}
+
+.fyw-portfolio__visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cx-accent);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.fyw-portfolio__visit-link:hover {
+  color: var(--cx-accent-hover);
+  transform: translateX(2px);
 }
 
 .fyw-portfolio__footer {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: clamp(32px, 5vw, 48px);
-}
-
-.fyw-portfolio__view-all {
-  min-width: 200px;
-  justify-content: center;
 }

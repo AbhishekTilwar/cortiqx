@@ -27,7 +27,7 @@ function StatCounter({ end, suffix, duration = 1.2 }) {
   return (
     <p ref={ref} className="fyw-stat__value">
       {n}
-      {suffix}
+      <span className="fyw-stat__suffix">{suffix}</span>
     </p>
   )
 }
@@ -36,41 +36,52 @@ export default function WhyUs() {
   return (
     <section id="why-us" className="fyw-section fyw-why">
       <div className="fyw-container">
-        <motion.h2
-          className="fyw-section__title"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={FYW_VIEWPORT}
-          transition={fywRevealTransition(0)}
-        >
-          Why Us
-        </motion.h2>
-        <motion.p
-          className="fyw-section__lede"
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={FYW_VIEWPORT}
-          transition={fywRevealTransition(0.06)}
-        >
-          Passionate app developers dedicated to empowering businesses with innovative tech.
-        </motion.p>
+        <div className="fyw-section-head">
+          <motion.span
+            className="fyw-eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0)}
+          >
+            Track Record
+          </motion.span>
+          <motion.h2
+            className="fyw-section__title"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0.04)}
+          >
+            Why Us
+          </motion.h2>
+          <motion.p
+            className="fyw-section__lede"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0.08)}
+          >
+            Passionate app developers dedicated to empowering businesses with innovative tech.
+          </motion.p>
+        </div>
 
         <div className="fyw-why__stats">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
               className="fyw-stat"
-              initial={{ opacity: 0, scale: 0.96, y: 16 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={FYW_VIEWPORT}
               transition={{ ...fywRevealTransition(i * 0.07), ease: FYW_EASE }}
             >
-              <p className="fyw-stat__label">{s.label}</p>
               {'count' in s ? (
                 <StatCounter end={s.count} suffix={s.suffix} duration={s.count <= 10 ? 0.85 : 1.2} />
               ) : (
                 <p className="fyw-stat__value">{s.value}</p>
               )}
+              <p className="fyw-stat__label">{s.label}</p>
             </motion.div>
           ))}
         </div>

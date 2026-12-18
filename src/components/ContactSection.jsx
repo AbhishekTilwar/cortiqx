@@ -6,37 +6,48 @@ export default function ContactSection() {
   return (
     <section id="contact" className="fyw-section fyw-contact">
       <div className="fyw-container">
-        <motion.h2
-          className="fyw-section__title"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={FYW_VIEWPORT}
-          transition={fywRevealTransition(0)}
-        >
-          CONTACT US
-        </motion.h2>
-        <motion.p
-          className="fyw-section__lede"
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={FYW_VIEWPORT}
-          transition={fywRevealTransition(0.06)}
-        >
-          Don&apos;t wait! Build your product now and transform your vision into reality.
-        </motion.p>
+        <div className="fyw-section-head">
+          <motion.span
+            className="fyw-eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0)}
+          >
+            Start a Conversation
+          </motion.span>
+          <motion.h2
+            className="fyw-section__title fyw-contact__title"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0.04)}
+          >
+            CONTACT US
+          </motion.h2>
+          <motion.p
+            className="fyw-section__lede"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0.08)}
+          >
+            Don&apos;t wait! Build your product now and transform your vision into reality.
+          </motion.p>
+        </div>
 
         <div className="fyw-contact__grid">
           <motion.div
             className="fyw-contact__cta-block"
-            initial={{ opacity: 0, x: -28 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={FYW_VIEWPORT}
-            transition={fywRevealTransition(0.12)}
+            transition={fywRevealTransition(0.1)}
           >
             <h3>
               LET&apos;S BUILD SOMETHING
               <br />
-              AMAZING TOGETHER
+              <span className="fyw-hero__accent">AMAZING TOGETHER</span>
             </h3>
             <p>Ready to bring your app idea to life? Book Free Consultation to speak with our experts.</p>
             <ConsultationButton className="fyw-btn fyw-btn--primary fyw-btn--lg">
@@ -57,10 +68,10 @@ export default function ContactSection() {
 
           <motion.div
             className="fyw-contact__details"
-            initial={{ opacity: 0, x: 28 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={FYW_VIEWPORT}
-            transition={fywRevealTransition(0.18)}
+            transition={fywRevealTransition(0.16)}
           >
             <h3>GET IN TOUCH</h3>
             <ul>

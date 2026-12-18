@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { collection, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase/config'
 import { normalizeFeaturedProject } from '../data/featuredProjectThemes'
@@ -264,8 +264,13 @@ function ScrollStackScene({ projects, header }) {
     offset: ['start start', 'end end'],
   })
 
-  // Raw scroll progress keeps card Y in lockstep with scroll-snap markers (spring caused lag / overshoot)
-  const progress = scrollYProgress
+  // Smooth spring interpolation for silky card transitions without wheel-step jank
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.35,
+    restDelta: 0.0005,
+  })
 
   const peek = stackPeekPx(isNarrow, isTablet)
   const pinPaddingBottom = (n - 1) * peek + (isWideDesktop ? 72 : 120)
@@ -276,7 +281,6 @@ function ScrollStackScene({ projects, header }) {
       className="fyw-stack-scene"
       style={{
         height: `${trackVh}vh`,
-        scrollSnapType: 'y mandatory',
         overflow: 'visible',
       }}
     >

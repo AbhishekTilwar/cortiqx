@@ -10,9 +10,10 @@ export default function Footer() {
         <div className="fyw-footer__brand">
           <BrandLogo linkClassName="fyw-logo fyw-logo--footer" imgClassName="fyw-logo__img--footer" />
           <p className="fyw-footer__tagline">{BRAND.tagline}</p>
-          <p>{BRAND.footerBlurb}</p>
+          <p className="fyw-footer__blurb">{BRAND.footerBlurb}</p>
         </div>
-        <div>
+
+        <div className="fyw-footer__col">
           <h4>Product</h4>
           <ul>
             <li>
@@ -36,10 +37,11 @@ export default function Footer() {
             <li>
               <Link to="/#contact">Contact Us</Link>
             </li>
-            <li>Working remotely worldwide</li>
+            <li className="fyw-footer__note">Working remotely worldwide</li>
           </ul>
         </div>
-        <div>
+
+        <div className="fyw-footer__col">
           <h4>Services</h4>
           <ul>
             <li>Flutter Development</li>
@@ -49,7 +51,8 @@ export default function Footer() {
             <li>App Store Submission</li>
           </ul>
         </div>
-        <div>
+
+        <div className="fyw-footer__col">
           <h4>Contact Info</h4>
           <ul>
             <li>
@@ -77,11 +80,11 @@ export default function Footer() {
           </p>
         </div>
       </div>
+
       <div className="fyw-footer__bottom">
-        <div className="fyw-container">
-          <p>
-            © {new Date().getFullYear()} CortiqX. All rights reserved.
-          </p>
+        <div className="fyw-container fyw-footer__bottom-inner">
+          <p>© {new Date().getFullYear()} CortiqX. All rights reserved.</p>
+          <p className="fyw-footer__bottom-tag">CortiqX Labs</p>
         </div>
       </div>
     </footer>

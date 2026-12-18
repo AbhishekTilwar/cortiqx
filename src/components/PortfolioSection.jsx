@@ -70,29 +70,40 @@ export default function PortfolioSection() {
   return (
     <section id="portfolio" className="fyw-section fyw-portfolio" aria-labelledby="fyw-portfolio-heading">
       <div className="fyw-container">
-        <motion.h2
-          id="fyw-portfolio-heading"
-          className="fyw-section__title"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={FYW_VIEWPORT}
-          transition={fywRevealTransition(0)}
-        >
-          Portfolio
-        </motion.h2>
-        <motion.p
-          className="fyw-section__lede fyw-portfolio__lede"
-          initial={{ opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={FYW_VIEWPORT}
-          transition={fywRevealTransition(0.06)}
-        >
-          Work we ship across web, mobile, product design, and custom software.
-        </motion.p>
+        <div className="fyw-section-head">
+          <motion.span
+            className="fyw-eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0)}
+          >
+            Selected Work
+          </motion.span>
+          <motion.h2
+            id="fyw-portfolio-heading"
+            className="fyw-section__title"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0.04)}
+          >
+            Portfolio
+          </motion.h2>
+          <motion.p
+            className="fyw-section__lede fyw-portfolio__lede"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={FYW_VIEWPORT}
+            transition={fywRevealTransition(0.08)}
+          >
+            Work we ship across web, mobile, product design, and custom software.
+          </motion.p>
+        </div>
 
         <ul className="fyw-portfolio__grid">
           {visible.map((p, index) => {
-            const domainMeta = DOMAINS[p.domain] || { label: p.domain || 'Project', color: 'var(--fyw-accent)' }
+            const domainMeta = DOMAINS[p.domain] || { label: p.domain || 'Project', color: 'var(--cx-accent)' }
             const href = liveUrlHref(p.url)
             const eager = index < 4
 
@@ -100,12 +111,12 @@ export default function PortfolioSection() {
               <motion.li
                 key={p.id}
                 className="fyw-portfolio__card"
-                initial={{ opacity: 0, y: 28 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={FYW_VIEWPORT}
-                transition={fywRevealTransition(0.08 + index * 0.05)}
+                transition={fywRevealTransition(0.06 + index * 0.05)}
               >
-                <div className="fyw-portfolio__card-inner">
+                <article className="fyw-portfolio__card-inner">
                   <div className="fyw-portfolio__preview">
                     <PortfolioPreview
                       project={p}
@@ -116,12 +127,7 @@ export default function PortfolioSection() {
                   </div>
                   <div className="fyw-portfolio__body">
                     <div className="fyw-portfolio__meta-row">
-                      <span
-                        className="fyw-portfolio__domain"
-                        style={{ borderColor: domainMeta.color, color: domainMeta.color }}
-                      >
-                        {domainMeta.label}
-                      </span>
+                      <span className="fyw-portfolio__domain">{domainMeta.label}</span>
                       {p.projectStatus === 'ongoing' ? (
                         <span className="fyw-portfolio__status-badge">Ongoing</span>
                       ) : null}
@@ -130,25 +136,28 @@ export default function PortfolioSection() {
                     <p className="fyw-portfolio__card-desc">{p.shortDescription || p.fullDescription || '—'}</p>
                     {(p.technologies || []).length > 0 && (
                       <ul className="fyw-portfolio__tech">
-                        {p.technologies.slice(0, 6).map((t) => (
+                        {p.technologies.slice(0, 5).map((t) => (
                           <li key={t}>{t}</li>
                         ))}
                       </ul>
                     )}
-                    {href ? (
-                      <div className="fyw-portfolio__card-actions">
+                    <div className="fyw-portfolio__card-footer">
+                      <span className="fyw-portfolio__takeaway">
+                        {p.projectStatus === 'ongoing' ? 'In active delivery' : 'Shipped & live'}
+                      </span>
+                      {href ? (
                         <a
-                          className="fyw-btn fyw-btn--outline fyw-portfolio__visit-btn"
+                          className="fyw-portfolio__visit-link"
                           href={href}
                           target="_blank"
                           rel="noreferrer"
                         >
-                          Visit site
+                          Visit site <span aria-hidden>→</span>
                         </a>
-                      </div>
-                    ) : null}
+                      ) : null}
+                    </div>
                   </div>
-                </div>
+                </article>
               </motion.li>
             )
           })}
@@ -162,7 +171,7 @@ export default function PortfolioSection() {
             viewport={FYW_VIEWPORT}
             transition={fywRevealTransition(0.2)}
           >
-            <Link to="/Projects" className="fyw-btn fyw-btn--primary fyw-portfolio__view-all">
+            <Link to="/Projects" className="fyw-btn fyw-btn--primary fyw-btn--lg fyw-portfolio__view-all">
               View all projects
             </Link>
           </motion.div>

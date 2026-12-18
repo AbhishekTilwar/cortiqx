@@ -1,22 +1,60 @@
 :root {
-  --fyw-bg: #ffffff;
-  --fyw-surface: #f8fafc;
-  --fyw-card: #ffffff;
-  --fyw-border: #e2e8f0;
-  --fyw-text: #0f172a;
-  --fyw-muted: #64748b;
-  --fyw-accent: #0891b2;
-  --fyw-accent-2: #7c3aed;
-  --fyw-gradient: linear-gradient(135deg, #0891b2 0%, #7c3aed 55%, #db2777 100%);
-  --fyw-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
-  --fyw-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --fyw-shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.08);
-  --fyw-accent-soft: rgba(8, 145, 178, 0.1);
-  --fyw-elevated: #f1f5f9;
-  --fyw-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --fyw-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
-  --fyw-font: 'Inter', system-ui, -apple-system, sans-serif;
-  --fyw-display: 'Inter', system-ui, -apple-system, sans-serif;
+  /* CortiqX Editorial Design System Tokens */
+  --cx-bg: #F8F7F2;
+  --cx-bg-secondary: #EEEDE7;
+  --cx-surface: #FFFFFF;
+  --cx-text: #171916;
+  --cx-muted: #77786F;
+  --cx-accent: #F47745;
+  --cx-accent-hover: #E06332;
+  --cx-accent-soft: rgba(244, 119, 69, 0.12);
+  --cx-border: #E8E6DF;
+  --cx-border-strong: #D6D3C8;
+  --cx-white: #FFFFFF;
+
+  /* Typography */
+  --cx-font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --cx-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --cx-text-hero: clamp(2.25rem, 4.8vw, 3.85rem);
+  --cx-text-h2: clamp(1.75rem, 3.2vw, 2.65rem);
+  --cx-text-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --cx-text-body: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  --cx-text-small: clamp(0.75rem, 0.9vw, 0.875rem);
+
+  /* Radii & Shadows */
+  --cx-radius-sm: 10px;
+  --cx-radius-md: 16px;
+  --cx-radius-lg: 24px;
+  --cx-radius-pill: 999px;
+  --cx-shadow-sm: 0 1px 2px rgba(23, 25, 22, 0.04);
+  --cx-shadow-md: 0 12px 32px rgba(23, 25, 22, 0.06);
+  --cx-shadow-lg: 0 24px 56px rgba(23, 25, 22, 0.09);
+
+  /* Motion */
+  --cx-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cx-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Legacy --fyw-* aliases mapped to the new design system */
+  --fyw-bg: var(--cx-bg);
+  --fyw-surface: var(--cx-bg-secondary);
+  --fyw-card: var(--cx-surface);
+  --fyw-border: var(--cx-border);
+  --fyw-text: var(--cx-text);
+  --fyw-muted: var(--cx-muted);
+  --fyw-accent: var(--cx-accent);
+  --fyw-accent-2: #171916;
+  --fyw-gradient: linear-gradient(135deg, #F47745 0%, #D95D2E 100%);
+  --fyw-shadow: var(--cx-shadow-md);
+  --fyw-shadow-sm: var(--cx-shadow-sm);
+  --fyw-shadow-lg: var(--cx-shadow-lg);
+  --fyw-accent-soft: var(--cx-accent-soft);
+  --fyw-elevated: var(--cx-bg-secondary);
+  --fyw-ease-out: var(--cx-ease-out);
+  --fyw-ease-soft: var(--cx-ease-soft);
+  --fyw-font: var(--cx-font-body);
+  --fyw-display: var(--cx-font-display);
   color-scheme: light;
 }
 
@@ -27,21 +65,33 @@
 }
 
 html {
-  scroll-behavior: auto;
-  scroll-padding-top: 80px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   overflow-x: clip;
 }
 
 body {
   margin: 0;
-  font-family: var(--fyw-font);
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--fyw-text);
-  background: var(--fyw-bg);
+  font-family: var(--cx-font-body);
+  font-size: var(--cx-text-body);
+  line-height: 1.6;
+  color: var(--cx-text);
+  background: var(--cx-bg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--cx-font-display);
+  color: var(--cx-text);
+  letter-spacing: -0.03em;
 }
 
 #root {
@@ -70,6 +120,9 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
   *,
   *::before,
@@ -87,17 +140,17 @@ img {
   padding: 12px 18px;
   font-weight: 600;
   font-size: 0.9375rem;
-  color: var(--fyw-text);
-  background: var(--fyw-card);
-  border: 2px solid var(--fyw-accent);
-  border-radius: 10px;
+  color: var(--cx-text);
+  background: var(--cx-white);
+  border: 2px solid var(--cx-accent);
+  border-radius: var(--cx-radius-sm);
   text-decoration: none;
-  box-shadow: var(--fyw-shadow);
-  transition: top 0.15s var(--fyw-ease-out);
+  box-shadow: var(--cx-shadow-md);
+  transition: top 0.15s var(--cx-ease-out);
 }
 
 .skip-link:focus {
   top: 16px;
-  outline: 2px solid var(--fyw-accent-2);
+  outline: 2px solid var(--cx-text);
   outline-offset: 2px;
 }

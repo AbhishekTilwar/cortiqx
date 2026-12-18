@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logoSrc from '../assets/logo.png'
+import logoSrc from '../assets/logo_new.png'
 
 /**
  * Brand lockup. The PNG already contains the "Cortiqx" wordmark, so the
